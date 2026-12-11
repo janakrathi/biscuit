@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.yourcompany.biscuit"],
+        "components": [{ "/": "/i/*", "comment": "Invite links open Biscuit" }]
+      }
+    ]
+  }
+}

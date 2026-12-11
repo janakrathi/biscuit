@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Biscuit</title>
+<script>
+// GitHub Pages has no rewrites, so invite links like /biscuit/i/K7Q2M land here.
+(function () {
+  var p = location.pathname, k = p.indexOf("/i/");
+  if (k >= 0) { var code = p.slice(k + 3).replace(/\/$/, ""); location.replace(p.slice(0, k) + "/invite.html?c=" + encodeURIComponent(code)); return; }
+  var base = p.split("/").filter(Boolean)[0];
+  location.replace(location.hostname.endsWith("github.io") && base ? "/" + base + "/" : "/");
+})();
+</script></head><body></body></html>

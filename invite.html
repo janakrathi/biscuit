@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>You're invited to Biscuit</title>
+<meta name="description" content="A friend invited you to Biscuit, the cat who guards your screen time.">
+<meta property="og:title" content="You're invited to Biscuit">
+<meta property="og:description" content="The cat who guards your screen time.">
+<meta property="og:image" content="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="./"><img src="img/icon-64.png" alt="">Biscuit</a>
+
+  <section class="hero">
+    <img class="cat" src="img/cat.svg" alt="Biscuit the cat">
+    <h1>A friend invited you</h1>
+    <p>Biscuit is a cat who sits on your apps when your screen time is up.</p>
+  </section>
+
+  <div id="has-code">
+    <p class="display" style="font-size:20px;margin:0">Your invite code</p>
+    <div class="code" id="code">-----</div>
+    <button class="btn" id="get">Copy code and get Biscuit</button>
+    <a class="btn ghost" id="open" href="#">I already have Biscuit</a>
+    <div class="card small">
+      When Biscuit opens for the first time, tap <b>Paste</b> in the invite box, or type the code.
+      Your friend gets the credit once you finish setting up.
+    </div>
+  </div>
+
+  <div id="no-code" hidden>
+    <p>This invite link looks incomplete. Ask your friend to send it again, or just get Biscuit:</p>
+    <a class="btn" id="store" href="#">Get Biscuit on the App Store</a>
+  </div>
+
+  <footer><a href="privacy.html">Privacy</a><a href="help.html">Help</a></footer>
+</main>
+<script>
+(function () {
+  var cfg = window.BISCUIT || {};
+  var store = "https://apps.apple.com/app/id" + (cfg.appStoreId || "");
+  var m = location.pathname.match(/\/i\/([A-Za-z0-9]{5})\/?$/) || location.search.match(/[?&]c=([A-Za-z0-9]{5})/);
+  var code = m ? m[1].toUpperCase() : null;
+
+  document.getElementById("store").href = store;
+  if (!code) {
+    document.getElementById("has-code").hidden = true;
+    document.getElementById("no-code").hidden = false;
+    return;
+  }
+
+  document.getElementById("code").textContent = code;
+  document.getElementById("open").href = "biscuit://i/" + code;
+  document.getElementById("get").addEventListener("click", function () {
+    var go = function () { location.href = store; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(go, go);
+    } else { go(); }
+  });
+
+  // Count this visit once per person (see supabase/migrations: record_link_open).
+  try {
+    var key = "biscuit.visitor";
+    var id = localStorage.getItem(key);
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID() :
+        "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (c) {
+          return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16);
+        }));
+      localStorage.setItem(key, id);
+    }
+    if (cfg.supabaseUrl && cfg.supabaseUrl.indexOf("your-project") < 0) {
+      fetch(cfg.supabaseUrl + "/rest/v1/rpc/record_link_open", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey },
+        body: JSON.stringify({ p_code: code, p_visitor: id }),
+        keepalive: true
+      }).catch(function () {});
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

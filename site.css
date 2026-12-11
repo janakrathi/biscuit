@@ -1,0 +1,27 @@
+:root{--ink:#2b2118;--cream:#fbf6ec;--card:#fffaf0;--line:#efe6d6;--muted:#7a6650;--gold:#d98c12;--red:#d6574a;--green:#5f9a3c;--sky:#b9dcee}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 19px/1.5 "Barlow Condensed",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+img,video{max-width:100%;display:block}
+a{color:var(--ink)}
+h1,h2,h3,.display{font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;margin:0}
+p{margin:12px 0}
+
+/* simple pages (privacy, help, invite) */
+.wrap{max-width:660px;margin:0 auto;padding:28px 22px 60px}
+.wrap h1{font-size:52px}
+.wrap h2{font-size:30px;margin-top:36px}
+.top{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,sans-serif;text-transform:uppercase;font-size:24px}
+.top img{width:40px;height:40px;border-radius:10px}
+.hero{background:radial-gradient(circle at 50% 30%,#eaf6fb,var(--sky) 60%,#7fb8d8);border-radius:28px;padding:28px 22px;text-align:center;margin:22px 0}
+.hero img.cat{width:180px;margin:0 auto;filter:drop-shadow(0 12px 18px rgba(43,33,24,.25))}
+.btn{display:block;width:100%;border:0;border-radius:18px;background:var(--ink);color:var(--cream);font:inherit;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:22px;padding:16px;text-align:center;text-decoration:none;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);margin-top:10px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:40px;font-weight:800;letter-spacing:.18em;background:var(--card);border:2px dashed #e0cfb4;border-radius:18px;padding:14px;margin:16px 0;text-align:center}
+.card{background:var(--card);border-radius:20px;padding:16px 18px;margin:12px 0;border:2px solid var(--line)}
+.small{font-size:16px;color:var(--muted)}
+footer{margin-top:40px;font-size:16px;color:var(--muted)}
+footer a{color:var(--muted);margin-right:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
