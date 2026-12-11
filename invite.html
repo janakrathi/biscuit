@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 </head>
 <body>
 <main class="wrap">
@@ -76,9 +76,11 @@
       localStorage.setItem(key, id);
     }
     if (cfg.supabaseUrl && cfg.supabaseUrl.indexOf("your-project") < 0) {
-      fetch(cfg.supabaseUrl + "/rest/v1/rpc/record_link_open", {
+      fetch(cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/record_link_open", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey },
+        headers: Object.assign({ "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey },
+          // Old-style anon keys are JWTs and also go in Authorization; new sb_publishable_ keys must not.
+          /^eyJ/.test(cfg.supabaseAnonKey) ? { "Authorization": "Bearer " + cfg.supabaseAnonKey } : {}),
         body: JSON.stringify({ p_code: code, p_visitor: id }),
         keepalive: true
       }).catch(function () {});
