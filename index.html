@@ -18,9 +18,7 @@
 <link rel="icon" href="img/icon-64.png?v=2">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="img/town.webp" fetchpriority="high">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","@id":"https://janakrathi.com/biscuit/#app","name":"Biscuit","url":"https://janakrathi.com/biscuit/","image":"https://janakrathi.com/biscuit/img/og.jpg","description":"A screen time app for iPhone. Set a daily limit for the apps that eat your day, and Biscuit the cat sits on them when time is up. Coming soon.","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","author":{"@type":"Person","@id":"https://janakrathi.com/#person","name":"Janak Rathi","url":"https://janakrathi.com/"},"sameAs":["https://www.instagram.com/biscuit.meowss/","https://www.youtube.com/@biscuit.meowss"]}
@@ -43,7 +41,8 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
 .roof{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
   background:radial-gradient(60vw 46vw at 12% 30%,rgba(120,170,235,.3),transparent 70%),radial-gradient(50vw 40vw at 92% 42%,rgba(226,120,190,.34),transparent 70%),linear-gradient(180deg,#3a3a7c 0%,#6a559e 34%,#b178b4 62%,#eda39f 84%,#f8c795 100%)}
 .stars{position:absolute;inset:0 0 52%;z-index:-3;background-image:radial-gradient(circle,#fff6dc 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(255,246,220,.75) 0 1.1px,transparent 1.7px),radial-gradient(circle,rgba(255,246,220,.55) 0 1.3px,transparent 1.9px);background-size:310px 270px,190px 230px,130px 170px;background-position:40px 30px,110px 90px,20px 120px}
-.moon{position:absolute;z-index:-2;width:min(46vw,470px);aspect-ratio:1;right:max(9vw,calc(50vw - 510px));bottom:17%;border-radius:50%;background:radial-gradient(circle at 30% 35%,rgba(232,196,130,.45) 0 10%,transparent 10.5%),radial-gradient(circle at 68% 60%,rgba(232,196,130,.4) 0 13%,transparent 13.5%),radial-gradient(circle at 45% 78%,rgba(232,196,130,.4) 0 6.5%,transparent 7%),radial-gradient(circle at 65% 24%,rgba(232,196,130,.4) 0 5%,transparent 5.5%),#ffeebf;box-shadow:0 0 90px 40px rgba(255,232,170,.42)}
+.moon{position:absolute;z-index:-2;width:min(46vw,470px);aspect-ratio:1;right:max(9vw,calc(50vw - 510px));bottom:17%;border-radius:50%;background:radial-gradient(circle at 30% 35%,rgba(232,196,130,.45) 0 10%,transparent 10.5%),radial-gradient(circle at 68% 60%,rgba(232,196,130,.4) 0 13%,transparent 13.5%),radial-gradient(circle at 45% 78%,rgba(232,196,130,.4) 0 6.5%,transparent 7%),radial-gradient(circle at 65% 24%,rgba(232,196,130,.4) 0 5%,transparent 5.5%),#ffeebf;box-shadow:0 0 90px 40px rgba(255,232,170,.42);transition:box-shadow .5s}
+.joy .moon{box-shadow:0 0 130px 74px rgba(255,226,150,.62)}
 .town{position:absolute;z-index:-1;left:0;right:0;bottom:58px;height:clamp(170px,27vh,260px);background:url(img/town.webp) left bottom/auto 100% repeat-x;-webkit-mask:linear-gradient(#000 60%,rgba(0,0,0,.6));mask:linear-gradient(#000 60%,rgba(0,0,0,.6))}
 .ledge{position:relative;height:66px;background:linear-gradient(#f8cfa9,#f0bd95 24px,#7c4a58 24px,#7c4a58 28px,#cf957d 28px,#bd8074 62px,#7c4a58 62px)}
 .ledge:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:#7c4a58}
@@ -156,10 +155,12 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
 .wall{overflow:hidden}
 .lock:before{content:"";position:absolute;z-index:-1;left:50%;bottom:-60px;width:1200px;height:900px;margin-left:-600px;background:radial-gradient(closest-side,rgba(255,206,130,.42),transparent)}
 .lock{position:relative;isolation:isolate;width:min(700px,calc(100vw - 36px),calc((100svh - 190px) * .78));min-width:min(520px,calc(100vw - 36px));margin:0 auto}
-.lock canvas{display:block;width:124.3%;margin:0 0 0 -12.15%;aspect-ratio:1024/800;position:relative;pointer-events:none}
+.lock canvas{display:block;width:158.29%;max-width:none;margin:0 0 0 -29.15%;aspect-ratio:1304/800;position:relative;pointer-events:none}
 .body{scroll-margin-top:46svh;position:relative;margin-top:-10.8%;border:clamp(6px,1.5vw,11px) solid #6b4e3e;border-bottom:0;border-radius:clamp(36px,8vw,66px) clamp(36px,8vw,66px) 0 0;background:linear-gradient(160deg,#ffdf86,#eba634);padding:clamp(70px,13%,96px) 30px 34px;text-align:center;color:#4a2a1a}
 .body:before{content:"";position:absolute;left:2.6%;top:15%;width:2.8%;height:26%;border-radius:30px;background:rgba(255,255,255,.42)}
 .paws{position:absolute;left:0;right:0;top:-9.6%;pointer-events:none;z-index:2;width:100%}
+.joy .paws{animation:pat .58s ease-in-out infinite}
+@keyframes pat{50%{transform:translateY(-7%)}}
 .body .say{font-size:clamp(42px,5.4vw,64px);filter:none}
 .body .say .l{justify-content:center}
 .body .join{margin:24px auto 0}
@@ -305,7 +306,7 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
 
   <section class="floor door">
     <div class="lock">
-      <canvas data-cat="lock" width="1024" height="800" role="img" aria-label="Biscuit looking out over a big gold padlock"></canvas>
+      <canvas data-cat="lock" width="1304" height="800" role="img" aria-label="Biscuit looking out over a big gold padlock"></canvas>
       <div class="body" id="join">
         <svg class="paws" viewBox="0 0 824 150" aria-hidden="true"><g fill="#fff" stroke="#6b4e3e" stroke-width="16"><ellipse cx="177" cy="76" rx="98" ry="66"/><ellipse cx="647" cy="76" rx="98" ry="66"/></g><path d="M149 86v38M205 86v38M619 86v38M675 86v38" stroke="#6b4e3e" stroke-width="11" stroke-linecap="round"/><g stroke="#5b4236" stroke-width="10" stroke-linejoin="round"><path d="M412 78c-40-52-78-66-112-58 14 36 6 66-10 94 44 10 86-2 122-36z" fill="#5b9ae0"/><path d="M412 78c40-52 78-66 112-58-14 36-6 66 10 94-44 10-86-2-122-36z" fill="#4f8fd6"/><circle cx="412" cy="78" r="27" fill="#3a6fb0"/></g></svg>
         <h2 class="say"><span class="sr">Be the first to meet Biscuit</span><span class="l" aria-hidden="true"><img src="img/t/brown-be.webp" alt="" width="199" height="210" loading='lazy'><img src="img/t/brown-the.webp" alt="" width="299" height="210" loading='lazy'><img src="img/t/brown-first.webp" alt="" width="460" height="210" loading='lazy'></span><span class="l" aria-hidden="true"><img src="img/t/brown-to.webp" alt="" width="214" height="210" loading='lazy'><img src="img/t/brown-meet.webp" alt="" width="437" height="210" loading='lazy'><img src="img/t/brown-biscuit.webp" alt="" width="654" height="210" loading='lazy'></span></h2>
@@ -321,10 +322,10 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
   </section>
 </main>
 
-<script src="cat.js?v=1"></script>
+<script src="cat.js?v=2"></script>
 <script>
 (function () {
-  var cat = window.Biscuit || { land: function () {}, mood: function () {}, cheer: function () {} };
+  var cat = window.Biscuit || { land: function () {}, mood: function () {}, cheer: function () {}, joy: function () {} };
   var $ = function (s, r) { return (r || document).querySelector(s); }, all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   // once(el, fn): run fn the first time most of el is on screen
   function once(el, part, fn) { var o = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { o.disconnect(); fn(); } }, { threshold: part }); o.observe(el); }
@@ -358,6 +359,17 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
     var d = 1, el = $("#days"); el.textContent = d; var t = setInterval(function () { el.textContent = ++d; if (d >= 7) clearInterval(t); }, 170);
   });
 
+  // Point at an email form (or tap into it) and the Biscuit beside it is delighted. Once you join, both stay that way.
+  var joined = false, glad = [[".stage .join", ".roof", "hero"], [".lock .join", ".lock", "lock"]].map(function (g) {
+    var box = $(g[0]), place = $(g[1]), over = false, typing = false;
+    function show() { var on = joined || over || typing; place.classList.toggle("joy", on); cat.joy(g[2], on); }
+    box.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") { over = true; show(); } });
+    box.addEventListener("pointerleave", function () { over = false; show(); });
+    box.addEventListener("focusin", function () { typing = true; show(); });
+    box.addEventListener("focusout", function () { typing = false; show(); });
+    return show;
+  });
+
   // Waitlist: saved to Supabase (see supabase/migrations: join_waitlist).
   var cfg = window.BISCUIT || {};
   var live = cfg.supabaseUrl && cfg.supabaseUrl.indexOf("your-project") < 0;
@@ -382,7 +394,7 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
         body: JSON.stringify({ p_email: email, p_source: location.search.slice(1, 60) || null })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        all(".join").forEach(function (j) { j.classList.add("ok"); }); cat.cheer();
+        all(".join").forEach(function (j) { j.classList.add("ok"); }); cat.cheer(); joined = true; glad.forEach(function (show) { show(); });
       }).catch(function () {
         err.textContent = "Couldn't save that. Please try again.";
         btn.disabled = false; btn.textContent = "Tell me first";
