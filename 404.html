@@ -6,6 +6,6 @@
   var p = location.pathname, k = p.indexOf("/i/");
   if (k >= 0) { var code = p.slice(k + 3).replace(/\/$/, ""); location.replace(p.slice(0, k) + "/invite.html?c=" + encodeURIComponent(code)); return; }
   var base = p.split("/").filter(Boolean)[0];
-  location.replace(location.hostname.endsWith("github.io") && base ? "/" + base + "/" : "/");
+  location.replace(base === "biscuit" ? "/biscuit/" : "/");
 })();
 </script></head><body></body></html>
