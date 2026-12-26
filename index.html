@@ -148,9 +148,9 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
 .streak>svg{width:62px;margin:0 auto;display:block}
 .streak b{display:block;font-size:76px;line-height:1;font-weight:750;letter-spacing:-.05em;color:#ffe08a}
 .streak span{font-size:18px;font-weight:550}
-.badges{display:flex;justify-content:center;gap:10px;margin-top:16px}
-.badges svg{width:62px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
-.seen .badges svg{transform:none}.badges svg:nth-child(2){transition-delay:.35s}.badges svg:nth-child(3){transition-delay:.7s}
+.gifts{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.gifts svg{width:62px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.seen .gifts svg{transform:none}.gifts svg:nth-child(2){transition-delay:.35s}.gifts svg:nth-child(3){transition-delay:.7s}
 
 /* street level: the logo is the front door */
 .door{min-height:100svh;padding:56px 0 0;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
@@ -195,7 +195,7 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
   .mural{aspect-ratio:auto;height:min(660px,150vw);max-height:none}
   .mural>img{object-position:33% 100%}
   .streak{top:20px;right:50%;transform:translateX(50%);width:min(290px,84%);padding:14px 18px 16px;border-radius:28px}
-  .streak>svg{width:44px}.streak b{font-size:56px}.badges{margin-top:10px}.badges svg{width:52px}
+  .streak>svg{width:44px}.streak b{font-size:56px}.gifts{margin-top:10px}.gifts svg{width:52px}
   .door{min-height:auto;padding:90px 0 0}
 }
 @media (max-width:480px){
@@ -221,7 +221,6 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
   <symbol id="a-swipe" viewBox="0 0 48 48"><path d="M24 40C8 29 6 21 8 15c3-7 12-7 16 0 4-7 13-7 16 0 2 6 0 14-16 25z" fill="#fff"/></symbol>
   <symbol id="a-shop" viewBox="0 0 48 48"><path d="M9 17h30l-2.500 23h-25z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M17 21v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 23a7 7 0 0 0 14 0" fill="none" stroke="#3a9d8f" stroke-width="3.500" stroke-linecap="round"/></symbol>
   <symbol id="a-game" viewBox="0 0 48 48"><path d="M14 9h20l9 12-19 20L5 21z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M5 21h38M17 21l7 19 7-19-7-12z" fill="none" stroke="#e0803a" stroke-width="2.600" stroke-linejoin="round"/></symbol>
-  <symbol id="b-medal" viewBox="0 0 80 92"><path d="M24 58l-8 30 13-7 9 9 4-24zM56 58l8 30-13-7-9 9-4-24z" fill="#c4573f" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round"/><path d="M40 3l8 6 10-2 4 9 9 4-2 10 6 8-6 8 2 10-9 4-4 9-10-2-8 6-8-6-10 2-4-9-9-4 2-10-6-8 6-8-2-10 9-4 4-9 10 2z" fill="var(--c)" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="38" r="22" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/></symbol>
 </defs></svg>
 
 <div class="roof">
@@ -292,15 +291,22 @@ body{background:#33234f;color:var(--cream);overflow-x:hidden}
   </div></section>
 
   <section class="floor"><div class="in">
-    <h2 class="say"><span class="sr">Keep your streak. Earn badges.</span><span class="l" aria-hidden="true"><img src="img/t/cream-keep.webp" alt="" width="396" height="210" loading='lazy'><img src="img/t/cream-your.webp" alt="" width="456" height="210" loading='lazy'><img src="img/t/cream-streak.webp" alt="" width="678" height="210" loading='lazy'></span><span class="l" aria-hidden="true"><img src="img/t/gold-earn.webp" alt="" width="426" height="210" loading='lazy'><img src="img/t/gold-badges.webp" alt="" width="688" height="210" loading='lazy'></span></h2>
+    <h2 class="say"><span class="sr">Keep your streak. Earn gifts.</span><span class="l" aria-hidden="true"><img src="img/t/cream-keep.webp" alt="" width="396" height="210" loading='lazy'><img src="img/t/cream-your.webp" alt="" width="456" height="210" loading='lazy'><img src="img/t/cream-streak.webp" alt="" width="678" height="210" loading='lazy'></span><span class="l" aria-hidden="true"><img src="img/t/gold-earn.webp" alt="" width="426" height="210" loading='lazy'><img src="img/t/gold-gifts.webp" alt="" width="512" height="210" loading='lazy'></span></h2>
     <div class="mural" id="mural"><img src="img/park.webp" width="2300" height="1200" loading="lazy" alt="Biscuit and the brown cat sitting in a park, looking at a clock tower">
       <div class="streak">
         <svg viewBox="0 0 60 74" aria-hidden="true"><path d="M31 2c3 14 24 22 24 44a25 26 0 0 1-50 0c0-13 9-18 11-28 6 3 8 8 8 13 5-7 8-17 7-29z" fill="#ff7a3c"/><path d="M31 28c2 9 13 13 13 25a14 15 0 0 1-28 0c0-8 6-10 7-16 3 2 4 4 4 7 3-4 5-10 4-16z" fill="#ffc34d"/><path d="M30 48c1 4 6 6 6 12a6 7 0 0 1-12 0c0-5 5-7 6-12z" fill="#fff3c4"/></svg>
         <b id="days">7</b><span>days in a row</span>
-        <div class="badges" role="img" aria-label="Three badges: first day, 3 days and 7 days">
-          <svg viewBox="0 0 80 92" style="--c:#f0b03e"><use href="#b-medal"/><g fill="#fff"><ellipse cx="40" cy="44" rx="9" ry="7.500"/><circle cx="28" cy="36" r="4"/><circle cx="36" cy="29" r="4.300"/><circle cx="45" cy="29" r="4.300"/><circle cx="53" cy="36" r="4"/></g></svg>
-          <svg viewBox="0 0 80 92" style="--c:#e8763f"><use href="#b-medal"/><text x="40" y="49" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="31" font-weight="800">3</text></svg>
-          <svg viewBox="0 0 80 92" style="--c:#9b6fd0"><use href="#b-medal"/><text x="40" y="49" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="31" font-weight="800">7</text></svg>
+        <div class="gifts" role="img" aria-label="Gifts from Biscuit: an odd sock, a wrapped parcel and a tiny crown">
+          <svg viewBox="0 0 100 100"><path d="M36 12h28v34q0 8 8 13l10 7q8 8 0 16t-20 4L42 70q-6-5-6-14z" fill="#8fc8d8" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 12h28v12H36z" fill="#fff3e0" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 33h26M37 42h27" stroke="#dd5f50" stroke-width="5"/></svg>
+          <svg viewBox="0 0 120 120"><defs><linearGradient id="gp-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe493"/><stop offset="1" stop-color="#eba634"/></linearGradient></defs><path d="M18 50h84v52q0 8-8 8H26q-8 0-8-8z" fill="#dba66e" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 50h16v60H52z" fill="#dd5f50" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g fill="#a8703c" opacity=".8"><ellipse cx="35" cy="86" rx="7" ry="5.500"/><circle cx="27" cy="78" r="2.600"/><circle cx="32.500" cy="74" r="2.600"/><circle cx="38.500" cy="74" r="2.600"/><circle cx="43.500" cy="78" r="2.600"/></g><g transform=""><path d="M12 36h96v18H12z" fill="#e9b984" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 36h20v18H50z" fill="#ea7a68" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 35C44 36 28 28 34 16S58 18 60 35C62 18 80 4 86 16S76 36 60 35Z" fill="#dd5f50" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="33" r="6.500" fill="url(#gp-g)" stroke="#6b4e3e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+          <svg viewBox="-7 -16 128 142"><defs><radialGradient id="gc-sxboyopencf" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#fbf5ee"/><stop offset="1" stop-color="#dccfc6"/></radialGradient></defs><path d="M20 52L24 22L46 40ZM66 38L88 22L92 52Z" fill="url(#gc-sxboyopencf)" stroke="#6b4e3e" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 44L28 30L39 39ZM73 38L85 30L86 44Z" fill="#f7a3b3" opacity=".85"/>
+<ellipse cx="57" cy="70" rx="40" ry="33" fill="url(#gc-sxboyopencf)" stroke="#6b4e3e" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<g stroke="#cdbcb0" stroke-opacity=".62" stroke-width="4" stroke-linecap="round" fill="none"><path d="M48 42q2 6 0 11M57 40v12M66 42q-2 6 0 11"/></g>
+<ellipse cx="57" cy="84" rx="16" ry="10" fill="#ffffff"/>
+<ellipse cx="30" cy="80" rx="7" ry="4" fill="#ff8aa0" opacity=".4"/><ellipse cx="84" cy="80" rx="7" ry="4" fill="#ff8aa0" opacity=".4"/>
+<ellipse cx="45" cy="69" rx="6" ry="7.5" fill="#2b2118"/><ellipse cx="69" cy="69" rx="6" ry="7.5" fill="#2b2118"/><circle cx="47" cy="66" r="2.2" fill="#fff"/><circle cx="71" cy="66" r="2.2" fill="#fff"/>
+<path d="M53 78h8l-4 4z" fill="#f08aa0" stroke="#6b3a1c" stroke-width="1.5" stroke-linejoin="round"/><path d="M57 82v3M57 85q-3 3-6 1M57 85q3 3 6 1" fill="none" stroke="#6b3a1c" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M44 99l13 7-13 7zM70 99l-13 7 13 7z" fill="#4f8fd6" stroke="#6b4e3e" stroke-opacity=".85" stroke-width="1.8" stroke-linejoin="round"/><circle cx="57" cy="106" r="4" fill="#3a6fb0" stroke="#6b4e3e" stroke-opacity=".85" stroke-width="1.5"/><g transform="translate(-23 -50)"><defs><linearGradient id="gk-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe493"/><stop offset="1" stop-color="#eba634"/></linearGradient></defs><g transform="translate(23 50)"><g transform="rotate(-7 57 30)"><path d="M38 37L34 13L47 23L57 5L67 23L80 13L76 37Q57 43 38 37Z" fill="url(#gk-g)" stroke="#6b4e3e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34" cy="12" r="3.500" fill="#dd5f50" stroke="#6b4e3e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="57" cy="4" r="3.500" fill="#4f8fd6" stroke="#6b4e3e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="80" cy="12" r="3.500" fill="#dd5f50" stroke="#6b4e3e" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 32Q57 37 74 32" fill="none" stroke="#b97a18" stroke-width="2" stroke-linecap="round"/></g></g></g></svg>
         </div>
       </div>
     </div>
